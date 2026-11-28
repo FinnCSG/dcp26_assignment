@@ -70,6 +70,9 @@ def search_albums():
 
     if not search:
         return
+    
+#distinct stops duplicates
+#left join allows albums without genres in case any in database
     with connect() as db:
         rows = db.execute("""
             SELECT DISTINCT m.id, m.artist, m.album,
@@ -114,6 +117,7 @@ def statistics():
         choice = input("\nChoice: ")
 
         with connect() as db:
+#average ratings and rating change
             if choice == "1":
                 result = db.execute("""
                     SELECT
@@ -130,6 +134,9 @@ def statistics():
                 print("Average change:", result[2])
                 print("Total albums:", result[3])
 
+#joins genre table to main table via album ids
+#then groups albums by genre
+#averages ratings for each genre
             elif choice == "2":
                 rows = db.execute("""
                     SELECT genre,
@@ -162,6 +169,8 @@ def statistics():
                 for year, count, rating in rows:
                     print(f"{year}: {count} albums | Average: {rating}")
 
+#abs()  makes positive and negative comparable
+#sorts by largest change first without accounting for if its an icrease or decrease
             elif choice == "4":
                 rows = db.execute("""
                     SELECT artist, album,
@@ -231,9 +240,10 @@ def add_album():
     language = input("Language/s (comma separated): ").strip() or "Unknown"
 
     try:
+#allows dates to be compared
         date.fromisoformat(listened)
         release_date = date.fromisoformat(release)
-
+#prevents time travel (rating an album before it released)
         if release_date > date.fromisoformat(listened):
             print("\nListening date cannot be before release date.")
             pause()
@@ -277,6 +287,7 @@ def add_album():
 
             album_id = cursor.lastrowid
 
+#uses id to link album to genre in album_genres table
             for genre in genres.split(","):
                 genre = genre.strip()
                 if genre:
@@ -286,7 +297,7 @@ def add_album():
                     """, (album_id, genre))
 
 
-
+#saves to db
             db.commit()
 
         print("\nAlbum successfully added!")
@@ -309,12 +320,13 @@ def run_query():
 
     if not query:
         return
-
+#allows read only queries
     if not re.match(r"^(SELECT|WITH)\b", query, re.I):
         print("\nOnly SELECT and WITH queries are allowed.")
         pause()
         return
 
+#prevents multiple statements in one query
     if ";" in query.rstrip(";"):
         print("\nPlease enter one query at a time.")
         pause()
@@ -322,6 +334,7 @@ def run_query():
 
     try:
         with connect() as db:
+#sets sqlite to read only
             db.execute("PRAGMA query_only = ON")
             cursor = db.execute(query)
 
@@ -366,12 +379,13 @@ def run_script(filename):
     line()
 
     try:
-
+#uses same python interpreter as curent file for running other files
         result = subprocess.run(
             [sys.executable, path],
             cwd=BASE_DIR,
             capture_output=True,
             text=True,
+#stops script if it runs for 3 mins
             timeout=180
         )
 
@@ -424,6 +438,7 @@ def view_charts():
         else:
             print(f"\nOpening {filename}...")
             try:
+#allows for use on all opersting systems
                 if sys.platform == "win32":
                     os.startfile(path)
                 elif sys.platform == "darwin":
