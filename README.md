@@ -26,13 +26,53 @@ I also wanted to see if my first impressions of an album change much upon allowi
 
 # Description of the project
 
+My data will be logging my listening habits and my rating of newly discovered albums.
+
 Originally I planned to compile my data to paper as I collected it.
 ![first data](1000031656.jpg)
-This proved inefficient, so I opted to write it in my phone's notes app.
+But this proved inefficient, so I opted to write it in my phone's notes app.
 ![final data](1000031709.jpg)
+I wrote it in the CSV format to make it easier to quickly transfer it to my CSV file in github.
+
+I then worked on all the needed Python for the project.
+
+pt2.py was to read the CSV file and insert the rows into a table in SQLITE.
+I then cleaned and validated the data as it loaded: checking types,
+handling missing values,
+and flagging values that were out of range.
+To finish it off,
+I wrote some SQL queries to answer simple questions about the data.
+
+pt3.py was loading the table into a pandas DataFrame,
+then writing functions to analyse the data.
+I used matplotlib to make charts.
+Then I went back to my questions and wrote up my Findings in the README (under the Findings section).
+
+Interface_DCP26.py was made to:
+1. view the data.
+2. search through the data.
+3. give insights into the data.
+4. run sql queries on the data.
+5. add new data.
+6. view the charts on the data (from pt3.py).
+
+The interface is also able to open both the pt2.py and pt3.py files so they can run again if needed.
+
 # Instructions for use
 
+Download the repo and open the file Interface_DCP26.py to explore all the data, images, and files.
+
 # How it works:
+
+The interface file is used to:
+1. view the data.
+2. search through the data.
+3. give insights into the data.
+4. run sql queries on the data.
+5. add new data.
+6. view the charts on the data (from pt3.py).
+
+The interface is also able to open both the pt2.py and pt3.py files so you can run them again if needed.
 
 # Findings
 
@@ -97,21 +137,35 @@ given more time to listen to more new music and collect more data,
 I might be able to identify any patterns in my preferences.
 
 # List of files in the project
+
 | Files | Source |
 |-----------|-----------|
-|Music_Data.csv|Self Written|
+|Music_Data.CSV|Self Written|
 |README.md|Template from[https://github.com/skooter500/dcp26-assignment/blob/main/README.MD], text written by me|
 |pt2.py|Self Written|
 |pt3.py|Self Written|
 |1000031656.jpg|Taken by me|
 |1000031709.jpg|Screenshot from my phones notes app|
-|genre_ratings.png|Generated via my python/ matplotlib code|
-|music_database.db|Generated via my python/ sqlite3 code|
-|rating_comparison.png|Generated via my python/ matplotlib code|
-|rating_distribution.png|Generated via my python/ matplotlib code|
-|ratings_over_time.png|Generated via my python/ matplotlib code|
+|genre_ratings.png|Generated via my Python/ matplotlib code|
+|music_database.db|Generated via my Python/ sqlite3 code|
+|rating_comparison.png|Generated via my Python/ matplotlib code|
+|rating_distribution.png|Generated via my Python/ matplotlib code|
+|ratings_over_time.png|Generated via my Python/ matplotlib code|
 
 # References
+
 * https://github.com/skooter500/dcp26-assignment/blob/main/README.MD
+* 
 # What I am most proud of in the assignment
+
+I am most proud of the interface and how I was able to display all the information in a clean and easy way to digest.
+And how I was able to get both pt2 and pt3 to run through the interface.
+
+I also think it was a good choice to allow multiple genres, descriptors, and languages per album.
+This made it easier to search through them in the interfaces search function and made it so I didn't have to compromise and pick only one genre, descriptor, or language to define an entire album.
+
+
+
 # What I learned
+
+The project helped me understand the way that Python is used in a practical sense to clean, sort, and filter data.
