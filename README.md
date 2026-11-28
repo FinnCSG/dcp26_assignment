@@ -32,6 +32,7 @@ Originally I planned to compile my data to paper as I collected it.
 ![first data](1000031656.jpg)
 But this proved inefficient, so I opted to write it in my phone's notes app.
 ![final data](1000031709.jpg)
+
 I wrote it in the CSV format to make it easier to quickly transfer it to my CSV file in github.
 
 I then worked on all the needed Python for the project.
